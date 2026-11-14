@@ -89,9 +89,8 @@ Then, only the sections that carry information:
   the blast radius (who or what breaks if this is wrong).
 - **Follow-ups**: anything deliberately left out.
 
-Use the project's domain words (`GLOSSARY.md` if present). End with
-`Created with <model> in <harness>.` using the model name the harness reports;
-if it reports none, name only the harness.
+Use the project's domain words (`GLOSSARY.md` if present). Add no attribution
+line: no "Created with" or "Generated with" naming the model or harness.
 
 ## 5. Confirm, then file
 

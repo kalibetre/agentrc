@@ -57,8 +57,8 @@ Never try to get around a blocked or prompted command; ask me instead.
   the why is not obvious.
 - Commit only what the task changed. Never commit secrets, `.env` files,
   credentials or large generated artifacts.
-- No `Co-Authored-By` or "generated with" trailers in commits. PR descriptions
-  end with `Created with <model> in <harness>.` (see the `file-pr` skill).
+- No `Co-Authored-By`, "generated with" or "created with" lines in commits or
+  PR descriptions.
 
 ## Tooling defaults
 
