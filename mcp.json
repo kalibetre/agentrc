@@ -5,7 +5,7 @@
       "url": "https://mcp.grep.app"
     },
     "executor": {
-      "url": "http://127.0.0.1:4312/mcp"
+      "url": "https://mcp.executor.sh/mcp"
     }
   }
 }
