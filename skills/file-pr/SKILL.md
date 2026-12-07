@@ -127,15 +127,8 @@ Stop there.
 
 ## Comments on the PR
 
-Only post a comment when the user asks for one. Start every comment written on
-the user's behalf with this callout, and keep the reply itself outside it:
-
-```md
-> [!NOTE]
-> 🤖 **<model> responding on behalf of <user>**
-
-The comment starts here.
-```
+Only post a comment when the user asks for one. Never add a callout, banner or
+line saying the comment was written by a model or on the user's behalf.
 
 Lead with the conclusion, cite the code or check it rests on, and separate
 verified facts from judgment.
