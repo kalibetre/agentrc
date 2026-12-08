@@ -8,7 +8,6 @@ wayfinder                      mattpocock/skills        skills/engineering/wayfi
 research                       mattpocock/skills        skills/engineering/research                      5863806dd4e15c63174bee4e7515a4256792ecfa  -
 codebase-design                mattpocock/skills        skills/engineering/codebase-design               5863806dd4e15c63174bee4e7515a4256792ecfa  -
 improve-codebase-architecture  mattpocock/skills        skills/engineering/improve-codebase-architecture 5863806dd4e15c63174bee4e7515a4256792ecfa  -
-implement                      mattpocock/skills        skills/engineering/implement                     5863806dd4e15c63174bee4e7515a4256792ecfa  calls incremental-implementation for slicing; review step calls review instead of code-review
 tdd                            mattpocock/skills        skills/engineering/tdd                           5863806dd4e15c63174bee4e7515a4256792ecfa  points at the `review` skill instead of `code-review`
 diagnosing-bugs                mattpocock/skills        skills/engineering/diagnosing-bugs               5863806dd4e15c63174bee4e7515a4256792ecfa  -
 handoff                        mattpocock/skills        skills/productivity/handoff                      5863806dd4e15c63174bee4e7515a4256792ecfa  -
@@ -20,3 +19,4 @@ varlock                        dmno-dev/varlock         skills/varlock          
 agentrc                        local                    -                                                -    references/ copied from mattpocock/skills writing-for-agents @ 5863806dd4e15c63174bee4e7515a4256792ecfa
 setup-repo                     local                    -                                                -    templates/ adapted from mattpocock/skills setup-matt-pocock-skills @ 5863806dd4e15c63174bee4e7515a4256792ecfa (triage removed, Jira added)
 jira-ticket-create             local                    -                                                -    -
+work                           local                    -                                                -    replaces implement (mattpocock/skills); proof and ask rules adapted from t3dotgg/tstack full-send @ 1a1d7b076a633d31a33b2f3b984b7f9a9351246d

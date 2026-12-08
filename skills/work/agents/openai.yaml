@@ -1,0 +1,5 @@
+interface:
+  display_name: "Work"
+  short_description: "Take a task or ticket to a filed PR"
+policy:
+  allow_implicit_invocation: false

@@ -21,28 +21,33 @@ the agent loads on its own when the work matches. A ticket usually goes like thi
 3. **If the ticket is a bug: `diagnosing-bugs`.** It loads when you say "debug
    this" or report something broken, and runs a diagnosis loop before anyone
    touches code.
-4. **Build: `/implement <ticket>`.** The agent fetches the ticket from your
-   tracker and states its title, then chains:
+4. **Build and ship: `/work <ticket>`.** Typing it approves the branch, the
+   push and one PR for this task. The agent fetches the ticket, reads the code
+   and pins the goal, done-when and scope; only when something is unclear does
+   it grill you (`grilling`) and wait for your confirmation. From there it runs
+   to a filed PR without stopping: it branches, then chains:
    - `incremental-implementation` cuts the work into thin slices, each built
-     and checked before the next.
-   - `tdd` works test-first where there is a sensible seam.
-   - It runs type checks and single tests as it goes, and the full suite once
-     at the end.
-   - `review` reviews the result.
-   - It commits to the current branch.
+     and checked before the next; `tdd` works test-first where there is a
+     seam. For a bug it first reproduces it on the default branch with
+     `diagnosing-bugs` and checks it is really a bug; if not, it stops and
+     tells you instead of building a fix.
+   - It proves every change (a reproduction, the CI checks, the running app
+     for UI), runs `review` and fixes what it finds, and commits.
+   - It rebases and files the PR the way `file-pr` does, without waiting for
+     your yes. It never merges, and asks only when it is blocked.
    - UI work also draws on `frontend-ui`, and `codebase-design` shapes module
      boundaries; both load on their own.
-5. **Ship: `/file-pr`.** It checks the diff matches the goal, runs the checks,
-   captures before/after screenshots when the change touches UI,
-   and writes the title in the repo's style (ticket prefixes such as `AF-439:`
+5. **Ship work you built by hand: `/file-pr`.** It checks the diff matches the
+   goal, runs the checks, captures before/after screenshots when the change
+   touches UI, and writes the title in the repo's style (ticket prefixes such as `AF-439:`
    included). It shows you the draft, pushes and files one PR after you say yes,
    then stops. It does not watch CI or merge.
 6. **Switching sessions: `/handoff`.** It compacts the conversation into a
    document another agent can pick up.
 
-For a normal ticket that is `/implement TICKET-123`, then `/file-pr`; everything
-between is chained. The approval policy applies throughout: the agent asks
-before any `git push`, merge or force operation.
+For a normal ticket that is `/work TICKET-123`. Outside `/work`, the approval
+policy applies throughout: the agent asks before any `git push`, merge or force
+operation.
 
 Occasionally: `research` investigates a question against primary sources and
 saves cited findings in the repo; `/improve-codebase-architecture` scans for
@@ -174,7 +179,7 @@ description, and you can still call them by name.
 | | `research` | model | Researches a question against primary sources and writes cited findings into the repo | mattpocock |
 | Design | `codebase-design` | model | Shared vocabulary for deep modules, seams and testable interfaces | mattpocock |
 | | `improve-codebase-architecture` | user | Surveys the codebase for "deepening" opportunities (simpler interfaces over more behaviour), then grills you on one | mattpocock |
-| Build | `implement` | user | Builds from a spec or ticket: thin slices, test-first at agreed seams, review, commit | mattpocock (adapted) |
+| Build | `work` | user | Takes a task or ticket to a filed PR unattended, grilling you first only if it is unclear: slices, proof, review, commit, PR; never merges | local (from mattpocock `implement`, tstack `full-send`) |
 | | `incremental-implementation` | model | Thin, verifiable slices for any change touching more than one file | addyosmani |
 | | `tdd` | model | Red-green-refactor with tests worth keeping | mattpocock |
 | | `diagnosing-bugs` | model | Reproduce, minimise, hypothesise, instrument, fix, add a regression test | mattpocock |
@@ -190,7 +195,7 @@ description, and you can still call them by name.
 - **Something larger than one session:** `wayfinder`.
 - **A bug:** describe it; `diagnosing-bugs` loads by itself.
 - **Architecture health, every few days:** `improve-codebase-architecture`.
-- **A new repo:** `setup-repo` once, so `wayfinder`, `implement` and the
+- **A new repo:** `setup-repo` once, so `wayfinder`, `work` and the
   domain skills know where tickets and docs live.
 
 Each harness's own built-in skills and commands are still there and fine to use.
