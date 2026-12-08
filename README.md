@@ -47,8 +47,7 @@ before any `git push`, merge or force operation.
 Occasionally: `research` investigates a question against primary sources and
 saves cited findings in the repo; `/improve-codebase-architecture` scans for
 cleanup opportunities and grills you on the one you pick; `domain-modeling` and
-`varlock` load when you talk about terminology or secrets; `fizzy` is for Fizzy
-boards. The full list is under [The skills](#the-skills).
+`varlock` load when you talk about terminology or secrets. The full list is under [The skills](#the-skills).
 
 ## What is in this repo
 
@@ -185,8 +184,7 @@ description, and you can still call them by name.
 | Session | `handoff` | user | Compacts the session into a document another session or harness can continue from | mattpocock |
 | Meta | `setup-repo` | user | Gives a repo its `AGENTS.md`, a one-line `CLAUDE.md` and `docs/agents/` (issue tracker, domain docs) | local |
 | | `agentrc` | model | Manages this repo: add, update or remove skills, edit policy or MCP | local |
-| Tools | `fizzy` | model | Fizzy CLI (boards, cards) | basecamp/fizzy-cli |
-| | `varlock` | model | Environment variables and secrets with Varlock | dmno-dev/varlock |
+| Tools | `varlock` | model | Environment variables and secrets with Varlock | dmno-dev/varlock |
 
 **Other flows** (the ticket flow is at the top of this file):
 - **Something larger than one session:** `wayfinder`.
@@ -303,5 +301,4 @@ Vendored skills keep their upstream licenses (copies in `LICENSES/`):
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT)
 - [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT)
 - [dmno-dev/varlock](https://github.com/dmno-dev/varlock) (MIT)
-- [basecamp/fizzy-cli](https://github.com/basecamp/fizzy-cli) (MIT)
 - The sources merged into `frontend-ui` are listed in its `NOTICE.md`.
