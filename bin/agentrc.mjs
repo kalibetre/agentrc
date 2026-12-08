@@ -151,11 +151,11 @@ export const HARNESSES = [
   { name: "claude", defaultHome: join(HOME, ".claude"), homeEnv: "CLAUDE_CONFIG_DIR",
     knownPaths: ["~/.local/bin/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"] },
   { name: "codex", defaultHome: join(HOME, ".codex"), homeEnv: "CODEX_HOME",
-    knownPaths: ["/opt/homebrew/bin/codex", "/usr/local/bin/codex"] },
+    knownPaths: ["~/.local/bin/codex", "/opt/homebrew/bin/codex", "/usr/local/bin/codex"] },
   { name: "opencode", defaultHome: join(HOME, ".config", "opencode"), homeEnv: null,
     knownPaths: ["~/.opencode/bin/opencode", "/opt/homebrew/bin/opencode", "/usr/local/bin/opencode"] },
   { name: "pi", defaultHome: join(HOME, ".pi", "agent"), homeEnv: "PI_CODING_AGENT_DIR",
-    knownPaths: ["/opt/homebrew/bin/pi", "/usr/local/bin/pi"] },
+    knownPaths: ["~/.local/bin/pi", "/opt/homebrew/bin/pi", "/usr/local/bin/pi"] },
 ];
 
 function findProgram(h) {
