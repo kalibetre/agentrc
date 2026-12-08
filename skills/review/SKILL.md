@@ -1,6 +1,6 @@
 ---
 name: review
-description: Reviews a code change for correctness, state and timing bugs, readability, architecture, security and performance, and reports evidence-backed findings with file, line and severity. Use before merging any change, after finishing an implementation, or when asked to review a diff, branch, PR or files, including a pasted diff. Works on code written by you, another agent or a human.
+description: Reviews a code change for correctness, state and timing bugs, readability, architecture, security and performance, and reports evidence-backed findings with file, line and severity. Use before merging any change, after finishing an implementation, or when asked to review a diff, branch, PR or files, including a pasted diff that looks quick to review by reading. Works on code written by you, another agent or a human.
 ---
 
 # Review
@@ -33,6 +33,11 @@ still Critical or Required, marked Unverified.
 - Check mergeability: conflicts with the base, failing CI, a stale base. Report
   these first; they block regardless of the code.
 - Take the user's hints ("hot path", "handles PII") and weight those areas.
+- Before running tests, mutations or repro scripts, check out the reviewed
+  commit and confirm the working copy is clean (`git status --short` is empty,
+  `git rev-parse HEAD` matches the PR head). Uncommitted edits from another
+  session make your evidence describe code that is not in the change. Name that
+  commit in the report.
 
 Done when you can state the intent in two sentences and list its promises.
 
@@ -139,6 +144,8 @@ For each candidate finding:
 - Trace the callers, guards and tests that reach it; drop it if they rule it out.
 - Reproduce it when you can: a scratch test or script in a temporary copy, never
   committed to the author's branch.
+- When you run the repo's linter or analyzer, keep its exit code and stderr. A
+  run that errored is not an empty findings list; report it as not run.
 - Assign the evidence level and the severity. Mark defects that already exist in
   the base as *pre-existing*, separate from regressions this change introduces.
 

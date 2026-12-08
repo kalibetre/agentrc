@@ -36,11 +36,14 @@ Ask these of the changed code. Skip a group that the change cannot touch.
 - No secrets, tokens, passwords or PII in code, logs, error messages or API
   responses. Sensitive fields excluded from serialised output.
 - Errors to the client are generic; stack traces and SQL stay server-side.
+- Error paths fail closed: an exception, timeout or unexpected value in an
+  auth, payment or validation check denies, never falls through to allow.
 - New data collected has a purpose and a retention path.
 
 ## Dependencies
 - New packages: maintained, reasonable size, compatible license, no known
-  advisories, no typosquat. Lockfile diff reviewed, never hand-edited.
+  advisories, no typosquat, install scripts read. Lockfile diff reviewed, never
+  hand-edited.
 
 ## LLM features (only if the change calls a model)
 - Model output never reaches a shell, SQL, `innerHTML` or a file path unvalidated.
@@ -48,6 +51,9 @@ Ask these of the changed code. Skip a group that the change cannot touch.
   destructive actions confirmed. Token, rate and loop limits set.
 
 ## OWASP Top 10 cross-check
-Broken access control, cryptographic failures, injection, insecure design,
-misconfiguration, vulnerable components, authentication failures, data integrity
-failures, logging failures, SSRF.
+[OWASP Top 10:2025](https://owasp.org/Top10/2025/): A01 broken access control
+(now includes SSRF), A02 security misconfiguration, A03 software supply chain
+failures, A04 cryptographic failures, A05 injection, A06 insecure design, A07
+authentication failures, A08 software or data integrity failures, A09 security
+logging and alerting failures, A10 mishandling of exceptional conditions. Cite a
+category with its year (`A03:2025`); the 2021 edition numbered them differently.

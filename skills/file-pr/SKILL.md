@@ -85,6 +85,9 @@ Then, only the sections that carry information:
   ```
 
   Otherwise, the exact test or command that failed before and passes now.
+  When no permanent test was added, write `Tests kept: none` and show the
+  proof instead: repro command output, a temporary test run before cleanup, or
+  a scenario run.
 - **Merge danger**: one-way or two-way door (can it be rolled back cheaply?), and
   the blast radius (who or what breaks if this is wrong).
 - **Follow-ups**: anything deliberately left out.

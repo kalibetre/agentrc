@@ -10,6 +10,8 @@ liability.
 4. Known advisories (`npm audit`, `pip-audit`, `govulncheck`, or the ecosystem's
    equivalent); typosquat check on the name.
 5. License compatible with the project.
+6. Install scripts (`postinstall`, build hooks) read: they run on every
+   developer machine and in CI.
 
 ## Upgrading a dependency
 1. **Read the changelog, not the version number.** Semver is a promise, not
