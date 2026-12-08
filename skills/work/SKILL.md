@@ -34,8 +34,9 @@ other branch, or the actions under **Ask**.
      the open decisions with the user, then restate the summary. Continue once
      the user confirms it.
 
-   Done when the summary has checkable done-when conditions; from here on,
-   run unattended.
+   When the request names a reviewer, resolve it now (see
+   [review-loop](review-loop.md)). Done when the summary has checkable
+   done-when conditions; from here on, run unattended.
 2. **Confirm the bug** (bug tasks only). Call the Skill tool with
    "diagnosing-bugs" and work its first two phases on the latest default
    branch: a loop that goes red on the reported symptom, reproduced. Then check
@@ -56,16 +57,16 @@ other branch, or the actions under **Ask**.
    red loop. Run typecheck and single test files as you go, the full suite
    once at the end.
 5. **Prove** every change (see **Proof**).
-6. **Review.** Call the Skill tool with "review" on the diff against the base.
-   Fix each real finding and prove the fix; decline nits in one line and list
-   them as follow-ups. Done when no blocking finding is open.
+6. **Review.** Run the [review loop](review-loop.md): a fresh reviewer, your
+   own model unless the request names another. Done when it stops with no
+   blocker open.
 7. **Commit** only this task's changes, in the repo's commit style.
 8. **File the PR.** Rebase onto the latest default branch and re-run the
    checks. Then read [file-pr](../file-pr/SKILL.md) and follow it, with one
    change: in its step 5, check for secrets, then push and file without waiting
    for a yes. Your proof goes in its Evidence section.
-9. **Report** the PR link, the proof, the decisions you made, declined
-   findings, and anything left unverified.
+9. **Report** the PR link, the proof, the reviewer and its verdict, the
+   decisions you made, declined findings, and anything left unverified.
 
 ## Proof
 
@@ -94,6 +95,7 @@ After the grilling, ask only when you cannot continue alone:
 - The next step is outside **What `/work` approves**: deleting data, touching
   production or anything outside the repo, merging.
 - Checks fail for a reason you cannot fix within the task.
+- The named reviewer cannot run, or the review loop ends with a blocker open.
 
 Ask with the harness's question prompt, so the session shows it is waiting, and
 make the question stand alone: the goal, what blocks you, the options with your

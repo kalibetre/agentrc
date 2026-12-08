@@ -32,7 +32,10 @@ the agent loads on its own when the work matches. A ticket usually goes like thi
      `diagnosing-bugs` and checks it is really a bug; if not, it stops and
      tells you instead of building a fix.
    - It proves every change (a reproduction, the CI checks, the running app
-     for UI), runs `review` and fixes what it finds, and commits.
+     for UI), has a fresh subagent review it with `review` for up to three
+     rounds, fixes what holds up, and commits. Name another reviewer in the
+     request to override the default same-model one: `/work AF-439 use gpt
+     6.2 medium on personal profile as a reviewer`.
    - It rebases and files the PR the way `file-pr` does, without waiting for
      your yes. It never merges, and asks only when it is blocked.
    - UI work also draws on `frontend-ui`, and `codebase-design` shapes module
