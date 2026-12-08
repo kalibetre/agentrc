@@ -1,6 +1,6 @@
 ---
 name: work
-description: Take a task or ticket to a filed pull request unattended, grilling the user first only when the task is unclear.
+description: Take a task or ticket to a filed pull request with green CI, unattended, grilling the user first only when the task is unclear.
 disable-model-invocation: true
 ---
 
@@ -14,8 +14,8 @@ yourself and list them in the report.
 ## What `/work` approves
 
 Invoking `/work` is the user's approval, for this task only, to create a
-branch, commit, push that branch, and file one PR for it, without asking
-again. A harness prompt on `git push` or `gh pr create` may still appear; that
+branch, commit, push that branch, file one PR for it, push fixes to that PR
+and re-run its failed CI jobs, without asking again. A harness prompt on `git push` or `gh pr create` may still appear; that
 is the harness, and fine.
 
 It does not cover merging, pushing to the default branch, force-pushing any
@@ -65,8 +65,35 @@ other branch, or the actions under **Ask**.
    checks. Then read [file-pr](../file-pr/SKILL.md) and follow it, with one
    change: in its step 5, check for secrets, then push and file without waiting
    for a yes. Your proof goes in its Evidence section.
-9. **Report** the PR link, the proof, the reviewer and its verdict, the
-   decisions you made, declined findings, and anything left unverified.
+9. **Watch CI** until the PR's checks finish (see **CI**). Done when the
+   checks are green, or you stop and ask.
+10. **Report** the PR link, the proof, the reviewer and its verdict, the
+    decisions you made, declined findings, the CI result with any fix rounds,
+    and anything left unverified.
+
+## CI
+
+Stay active until CI finishes: if you end your turn while checks are pending,
+nobody prompts you again and a red build sits unnoticed.
+
+- **Wait** with the harness's pull-request watcher if it has one. Otherwise run
+  `gh pr checks <number> --watch --fail-fast --interval 60` as one
+  long-running command. Never write your own `sleep` or polling loop.
+- **On a failure**, read the failed job's log (`gh run view <run-id>
+  --log-failed`) and sort it:
+  - **Caused by this change**: reproduce it locally, fix it, prove the fix,
+    run the checks again, then commit and push a new commit (never
+    force-push). Wait again.
+  - **Flaky or infrastructure** (network, runner, timeout, a test unrelated to
+    the diff): re-run the failed jobs once (`gh run rerun <run-id> --failed`).
+    A second failure counts as caused by this change unless the same check
+    fails on the default branch.
+  - **Already failing on the default branch**: do not fix it here; note it in
+    the report as a follow-up.
+- **Stop and ask** after three fix rounds with CI still red, or when checks
+  are still pending after an hour.
+- **No CLI for the host** (Bitbucket and others): you cannot watch. Say in
+  the report that CI was not watched.
 
 ## Proof
 
@@ -94,7 +121,8 @@ After the grilling, ask only when you cannot continue alone:
   changes the result.
 - The next step is outside **What `/work` approves**: deleting data, touching
   production or anything outside the repo, merging.
-- Checks fail for a reason you cannot fix within the task.
+- Checks fail for a reason you cannot fix within the task, or CI is still red
+  after three fix rounds.
 - The named reviewer cannot run, or the review loop ends with a blocker open.
 
 Ask with the harness's question prompt, so the session shows it is waiting, and

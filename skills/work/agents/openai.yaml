@@ -1,5 +1,5 @@
 interface:
   display_name: "Work"
-  short_description: "Take a task or ticket to a filed PR"
+  short_description: "Take a task or ticket to a filed PR with green CI"
 policy:
   allow_implicit_invocation: false
