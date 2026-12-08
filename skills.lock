@@ -1,21 +1,21 @@
 # Provenance of every skill in skills/. Read by bin/update and bin/doctor.
 # Columns: name  source  upstream-path  commit  local-changes (rest of line; "-" = none)
 # source "local" = written here; "merged" = combined from several sources (see the skill's NOTICE.md).
-grilling                       mattpocock/skills        skills/productivity/grilling                     5863806dd4e15c63174bee4e7515a4256792ecfa  -
-grill-with-docs                mattpocock/skills        skills/engineering/grill-with-docs               5863806dd4e15c63174bee4e7515a4256792ecfa  -
-domain-modeling                mattpocock/skills        skills/engineering/domain-modeling               5863806dd4e15c63174bee4e7515a4256792ecfa  -
-wayfinder                      mattpocock/skills        skills/engineering/wayfinder                     5863806dd4e15c63174bee4e7515a4256792ecfa  -
-research                       mattpocock/skills        skills/engineering/research                      5863806dd4e15c63174bee4e7515a4256792ecfa  -
-codebase-design                mattpocock/skills        skills/engineering/codebase-design               5863806dd4e15c63174bee4e7515a4256792ecfa  -
-improve-codebase-architecture  mattpocock/skills        skills/engineering/improve-codebase-architecture 5863806dd4e15c63174bee4e7515a4256792ecfa  -
-tdd                            mattpocock/skills        skills/engineering/tdd                           5863806dd4e15c63174bee4e7515a4256792ecfa  points at the `review` skill instead of `code-review`
-diagnosing-bugs                mattpocock/skills        skills/engineering/diagnosing-bugs               5863806dd4e15c63174bee4e7515a4256792ecfa  -
-handoff                        mattpocock/skills        skills/productivity/handoff                      5863806dd4e15c63174bee4e7515a4256792ecfa  -
-incremental-implementation     addyosmani/agent-skills  skills/incremental-implementation                301b02b12bff98e4688e6984af6556802322bbde  -
+grilling                       mattpocock/skills        skills/productivity/grilling                     9169c92c5e536f285f006f878095963b4afc675e  -
+grill-with-docs                mattpocock/skills        skills/engineering/grill-with-docs               9169c92c5e536f285f006f878095963b4afc675e  -
+domain-modeling                mattpocock/skills        skills/engineering/domain-modeling               9169c92c5e536f285f006f878095963b4afc675e  -
+wayfinder                      mattpocock/skills        skills/engineering/wayfinder                     9169c92c5e536f285f006f878095963b4afc675e  -
+research                       mattpocock/skills        skills/engineering/research                      9169c92c5e536f285f006f878095963b4afc675e  -
+codebase-design                mattpocock/skills        skills/engineering/codebase-design               9169c92c5e536f285f006f878095963b4afc675e  -
+improve-codebase-architecture  mattpocock/skills        skills/engineering/improve-codebase-architecture 9169c92c5e536f285f006f878095963b4afc675e  -
+tdd                            mattpocock/skills        skills/engineering/tdd                           9169c92c5e536f285f006f878095963b4afc675e  points at the `review` skill instead of `code-review`
+diagnosing-bugs                mattpocock/skills        skills/engineering/diagnosing-bugs               9169c92c5e536f285f006f878095963b4afc675e  -
+handoff                        mattpocock/skills        skills/productivity/handoff                      9169c92c5e536f285f006f878095963b4afc675e  -
+incremental-implementation     addyosmani/agent-skills  skills/incremental-implementation                57d90c8b288b6d87787e6451f24af6e095ef4488  -
 review                         addyosmani/agent-skills  skills/code-review-and-quality                   301b02b12bff98e4688e6984af6556802322bbde  rewritten locally (do not --apply): step-based, evidence levels, coverage map, state-through-time pass, mutation per risk area, checklists moved to references/
 file-pr                        t3dotgg/tstack           skills/file-pr                                   11e37a74d0a6868c121cd0910ab2b3bd9873b92a  rewritten: stops after filing (no babysit), asks before push, Bitbucket fallback, evidence + merge-danger sections from mattpocock pr, no model or on-behalf callout in PR comments, screenshot proof for UI changes (gh --attach; drag-in on Bitbucket), no attribution line in PR descriptions
 frontend-ui                    merged                   -                                                -    see skills/frontend-ui/NOTICE.md
-varlock                        dmno-dev/varlock         skills/varlock                                   f6cc5938b2aa5d45a21d4fb3498399fbb0c4054c  -
+varlock                        dmno-dev/varlock         skills/varlock                                   078c46a054b4d93d7baf295a48963112e9fe8e47  -
 agentrc                        local                    -                                                -    references/ copied from mattpocock/skills writing-for-agents @ 5863806dd4e15c63174bee4e7515a4256792ecfa
 setup-repo                     local                    -                                                -    templates/ adapted from mattpocock/skills setup-matt-pocock-skills @ 5863806dd4e15c63174bee4e7515a4256792ecfa (triage removed, Jira added)
 jira-ticket-create             local                    -                                                -    -
