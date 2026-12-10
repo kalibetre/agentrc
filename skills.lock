@@ -18,5 +18,5 @@ frontend-ui                    merged                   -                       
 varlock                        dmno-dev/varlock         skills/varlock                                   078c46a054b4d93d7baf295a48963112e9fe8e47  -
 agentrc                        local                    -                                                -    references/ copied from mattpocock/skills writing-for-agents @ 5863806dd4e15c63174bee4e7515a4256792ecfa
 setup-repo                     local                    -                                                -    templates/ adapted from mattpocock/skills setup-matt-pocock-skills @ 5863806dd4e15c63174bee4e7515a4256792ecfa (triage removed, Jira added)
-jira-ticket-create             local                    -                                                -    -
+jira-ticket-create             local                    -                                                -    Add ticket readiness criteria across issue types
 work                           local                    -                                                -    replaces implement (mattpocock/skills); proof and ask rules adapted from t3dotgg/tstack full-send @ 1a1d7b076a633d31a33b2f3b984b7f9a9351246d; CI watch-and-fix step adapted from t3dotgg/tstack babysit-pr @ 1a1d7b076a633d31a33b2f3b984b7f9a9351246d (CI only, no bots or merge)

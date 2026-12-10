@@ -27,7 +27,16 @@ Done when every required field of the chosen issue type has a value.
 
 **Summary**: under 80 characters, specific and action-oriented ("Add email notification when order ships", not "Email feature").
 
-**Description**: the template for the type below. Write for the implementer: the why, not just the what, and file paths rather than pasted code. Drop a section that has nothing in it.
+For every issue type, use the project's fields and the template below to capture each of these once:
+
+- **Problem.** Describe what happens today and why it needs to change.
+- **Who is affected.** Name the user, team or stakeholder and how the problem affects them.
+- **Acceptance criteria.** State observable outcomes someone can check to decide whether the work is complete.
+- **Assumptions.** Record decisions that affect scope or expected behavior. Ask about material unknowns and keep unanswered questions explicit. If none remain, say so.
+
+A ticket may be filed for planning with open questions. Before treating it as ready for In Progress, check that all four details are present and that material questions have answers.
+
+Use file paths when they help the implementer. Omit empty optional sections.
 
 - **Bug**: Summary · Environment (browser/OS, environment, version) · Steps to reproduce (numbered) · Expected · Actual · Logs or screenshots.
 - **Story**: As a / I want / So that · Context · Acceptance criteria (Given / When / Then) · Out of scope · Technical notes · Design link.
