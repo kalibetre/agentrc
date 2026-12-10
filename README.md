@@ -224,8 +224,8 @@ the permission rules are what actually enforce it.
 
 ## MCP servers and secrets
 
-`mcp.json` lists the servers every harness should have: `gh_grep` and
-`executor`. `bin/sync` renders each one into the right format for every installed
+`mcp.json` lists the servers every harness should have: `gh_grep`.
+`bin/sync` renders each one into the right format for every installed
 harness. A server that only some harnesses use (Context7, for example) is
 configured in that harness directly; sync leaves entries it doesn't manage alone.
 

@@ -3,9 +3,6 @@
   "servers": {
     "gh_grep": {
       "url": "https://mcp.grep.app"
-    },
-    "executor": {
-      "url": "https://mcp.executor.sh/mcp"
     }
   }
 }
