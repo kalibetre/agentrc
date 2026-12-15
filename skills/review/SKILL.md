@@ -25,11 +25,14 @@ still Critical or Required, marked Unverified.
 
 ## 1. Get the context
 
-- Find what is under review: a PR (`gh pr view`, `gh pr diff`), a branch diff, a
-  file list or a pasted diff. If nothing is given, ask.
-- Read the stated intent: PR description, ticket, spec, feature docs. Write down
-  the promises it makes ("usage granted once paid", "never deletes data"); each
-  one is a claim to check.
+- Find what is under review: a PR (GitHub: `gh pr view`, `gh pr diff`;
+  Bitbucket: the PR and its diff through whatever Bitbucket access the session
+  has), a branch diff, a file list or a pasted diff. If nothing is given, ask.
+- Read the stated intent: PR description, ticket, spec, feature docs. When the
+  branch name or PR title carries a ticket key (`RA-176`), fetch that ticket.
+  Write down the promises it makes ("usage granted once paid", "never deletes
+  data"); each one is a claim to check. Every acceptance criterion in the ticket
+  is a promise.
 - Check mergeability: conflicts with the base, failing CI, a stale base. Report
   these first; they block regardless of the code.
 - Take the user's hints ("hot path", "handles PII") and weight those areas.
@@ -174,6 +177,10 @@ propose the move (see *Structural remedies*), not just the complaint.
 ### Blockers
 Mergeability problems, if any.
 
+### Acceptance criteria
+| Criterion (from the ticket) | Met / Not met / Not verified | Evidence |
+|-----------------------------|------------------------------|----------|
+
 ### Findings
 | # | Severity | Evidence | File:line | Issue, failure scenario and suggested fix |
 |---|----------|----------|-----------|-------------------------------------------|
@@ -192,11 +199,22 @@ Mergeability problems, if any.
 Approve | Request changes | Needs discussion: with the reason in one line.
 ```
 
+Omit the acceptance-criteria table only when there is no ticket, and say so.
+A criterion marked Met cites the test, run or code path that shows it.
+
 Each finding states a concrete failure scenario: the inputs or sequence of
 events, and the wrong outcome ("card fails after rollover → the Organization
 keeps and spends the new month's $100"). Don't rubber-stamp ("LGTM" with no
 evidence), don't soften real issues, and accept an informed author's override on
 matters of judgement. Comment on the code, not the person.
+
+## Post it on the PR
+
+When the target is a PR, post the report as one PR comment if the user asked
+for it or the project's instructions require it; otherwise offer to. Use the
+session's forge access (GitHub: `gh pr comment`; Bitbucket: its PR comments
+API). On a re-review, post a new comment that names the new commit rather than
+editing the old one. Give the user the comment's link.
 
 ## Structural remedies
 
