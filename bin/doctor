@@ -9,7 +9,7 @@ import {
   AGENTS_MD, AGENTS_SKILLS, BUILTIN_SKILL_ENTRIES, CLAUDE_HOMES, CLAUDE_IMPORT, CODEX_HOMES,
   FORBIDDEN_SKILL_DIRS, HOME, Log, OPENCODE_HOMES, PI_GUARD, PI_HOMES, PROGRAMS, REPO, SKILLS,
   claudeAskRules, codexRulesText, frontmatter, isDir, isFile, isSymlink, linkTarget, listDir, loadJson,
-  lockEntries, mcpServers, opencodeRules, readText, reportHarnesses, short, skills, tomlMcpServerNames,
+  lockEntries, mcpServers, opencodeRules, policyPrefixes, readText, reportHarnesses, short, skills, tomlMcpServerNames,
   validateSkill, walkFiles,
 } from "./agentrc.mjs";
 
@@ -88,8 +88,10 @@ function checkPolicy(log) {
   for (const home of CODEX_HOMES) {
     const f = join(home, "rules", "agentrc.rules");
     if (!existsSync(f) || readText(f) !== text) { log.error(`${short(f)} missing or stale (run bin/sync)`); continue; }
-    const r = spawnSync(PROGRAMS.codex, ["execpolicy", "check", "--rules", f, "git", "push", "origin", "main"], { encoding: "utf8" });
-    if (r.status === 0 && r.stdout.includes("prompt")) log.ok(`${short(f)}: \`git push\` -> prompt`);
+    const probe = policyPrefixes()[0];
+    if (!probe) { log.ok(`${short(f)}: policy is empty`); continue; }
+    const r = spawnSync(PROGRAMS.codex, ["execpolicy", "check", "--rules", f, ...probe], { encoding: "utf8" });
+    if (r.status === 0 && r.stdout.includes("prompt")) log.ok(`${short(f)}: \`${probe.join(" ")}\` -> prompt`);
     else log.error(`${short(f)}: codex execpolicy check did not return prompt: ${(r.stdout + r.stderr).trim().slice(0, 200)}`);
   }
   for (const home of OPENCODE_HOMES) {
