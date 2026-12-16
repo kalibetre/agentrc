@@ -15,8 +15,7 @@ yourself and list them in the report.
 
 Invoking `/work` is the user's approval, for this task only, to create a
 branch, commit, push that branch, file one PR for it, push fixes to that PR
-and re-run its failed CI jobs, without asking again. A harness prompt on `git push` or `gh pr create` may still appear; that
-is the harness, and fine.
+and re-run its failed CI jobs, without asking again.
 
 It does not cover merging, pushing to the default branch, force-pushing any
 other branch, or the actions under **Ask**.
@@ -62,9 +61,8 @@ other branch, or the actions under **Ask**.
    blocker open.
 7. **Commit** only this task's changes, in the repo's commit style.
 8. **File the PR.** Rebase onto the latest default branch and re-run the
-   checks. Then read [file-pr](../file-pr/SKILL.md) and follow it, with one
-   change: in its step 5, check for secrets, then push and file without waiting
-   for a yes. Your proof goes in its Evidence section.
+   checks. Then read [file-pr](../file-pr/SKILL.md) and follow it. Your proof
+   goes in its Evidence section.
 9. **Watch CI** until the PR's checks finish (see **CI**). Done when the
    checks are green, or you stop and ask.
 10. **Report** the PR link, the proof, the reviewer and its verdict, the

@@ -13,8 +13,11 @@ answer review bots, or merge. The user owns everything after the PR exists.
 
 - Find the base branch (usually `origin/main`) and the host from
   `git remote get-url origin`.
-- Check whether a PR for this branch already exists. If one does, report its
-  URL and ask before changing its title or description.
+- If the current branch is the base or another shared branch, stop and ask:
+  pushing it needs the user's yes.
+- Check whether a PR for this branch already exists. If one does, update its
+  title and description instead of opening another, and say what changed in
+  the report.
 - Read the full diff against the base. Its contents must match the goal; flag
   anything unrelated instead of shipping it.
 - Run the project's checks (typecheck, lint, tests) unless they ran after the
@@ -95,12 +98,11 @@ Then, only the sections that carry information:
 Use the project's domain words (`GLOSSARY.md` if present). Add no attribution
 line: no "Created with" or "Generated with" naming the model or harness.
 
-## 5. Confirm, then file
+## 5. Check, then file
 
 Check the title, description and every screenshot for secrets and private
-details. Then show the user the title, the description, the branch and base,
-and the screenshot paths, and ask for approval. Push and open the PR only after
-they say yes.
+details; fix anything you find before going on. Then push the branch and open
+the PR without waiting for a yes.
 
 - **GitHub**: `git push -u origin HEAD`, then
   `gh pr create --title … --body-file <body.md> --attach '<file>#<alt text>' …`
@@ -124,8 +126,9 @@ they say yes.
 
 ## 6. Report
 
-Reply with the PR URL (or the create link), the title, which checks ran, and
-which screenshots were attached (or are waiting for the user to drag in).
+Reply with the PR URL (or the create link), the title, the description, which
+checks ran, and which screenshots were attached (or are waiting for the user
+to drag in).
 Stop there.
 
 ## Comments on the PR
