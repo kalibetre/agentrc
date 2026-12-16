@@ -33,20 +33,22 @@ Source: `~/agentrc/AGENTS.md`; do not edit the linked copies.
 ## Approval policy
 
 You may, without asking: read anything in the repo, edit files, run builds,
-tests, linters and dev servers, create branches, and commit locally.
+tests, linters and dev servers, create branches, commit locally, push a task
+branch, open or edit a PR, comment on PRs and issues, and create, edit,
+comment on or transition Jira tickets.
 
 Ask first, and wait for a yes, before:
 
-- `git push` of any kind, opening or editing a PR, merging, tagging, releasing.
+- Pushing to `main` or another shared branch, merging, tagging, releasing.
 - Force operations or history rewrites: `push --force`, `reset --hard`,
-  `rebase` of shared branches, `clean -fd`, deleting branches.
+  `rebase` of shared branches, `clean -fd`, deleting branches or repos.
 - Deleting files or data outside what the current task created; database
   migrations against non-local databases; anything touching production,
   infrastructure, cloud resources, DNS or billing.
 - Installing global tools or changing machine-wide config outside `~/agentrc`.
-- Posting anything outside this machine: comments, issues, messages, emails.
+- Messages or emails to people outside the PR, issue or ticket being worked on.
 
-`~/agentrc/policy/ask.txt` enforces the git and PR part in every harness.
+`~/agentrc/policy/ask.txt` enforces the destructive commands in every harness.
 Never try to get around a blocked or prompted command; ask me instead.
 
 ## Git

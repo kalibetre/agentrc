@@ -49,7 +49,8 @@ the agent loads on its own when the work matches. A ticket usually goes like thi
    document another agent can pick up.
 
 For a normal ticket that is `/work TICKET-123`. Outside `/work`, the approval
-policy applies throughout: the agent asks before any `git push`, merge or force
+policy applies throughout: the agent pushes task branches and opens PRs on its
+own, but asks before pushing to `main`, merging, or any force or destructive
 operation.
 
 Occasionally: `research` investigates a question against primary sources and
@@ -206,8 +207,9 @@ Our skill names avoid clashing with them.
 
 ## Approval policy
 
-Agents may read, edit, build, test and commit locally without asking. Pushing,
-PRs, merges, force operations and writes to issue trackers need your approval.
+Agents may read, edit, build, test, commit, push task branches, open PRs and
+write to issue trackers without asking. Pushes to `main`, merges, releases,
+force operations and deletions need your approval.
 
 `policy/ask.txt` holds one command prefix per line. `bin/sync` turns it into
 each harness's own permission mechanism:
